@@ -1,0 +1,5 @@
+1:possible to use hashmap for scalability. hashmap better for many keys
+2:add constraints for port input
+3: check if error handling is implemented
+4: do we want keep-alive for proxy
+5:look over error types

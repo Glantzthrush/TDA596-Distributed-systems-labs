@@ -13,11 +13,16 @@ import (
 )
 
 func main() {
-	fmt.Print("http_server port:")
-	var port string
-	fmt.Scan(&port)
-	http_server(port)
+	var proxyPort, port string
 
+	fmt.Print("proxy_server port:")
+	fmt.Scan(&proxyPort)
+
+	fmt.Print("http_server port:")
+	fmt.Scan(&port)
+
+	go initiate(proxyPort)
+	http_server(port)
 }
 
 func http_server(port string) {
@@ -88,10 +93,10 @@ func get(req *http.Request, conn net.Conn) {
 	response := &http.Response{
 		StatusCode: 200,
 		Proto:      "HTTP/1.1",
-		//ProtoMajor: 1,
-		//ProtoMinor: 1,
-		Header: make(http.Header),
-		Body:   file, // send the open file directly
+		ProtoMajor: 1,
+		ProtoMinor: 1,
+		Header:     make(http.Header),
+		Body:       file, // send the open file directly
 
 	}
 	info, _ := file.Stat()
@@ -107,8 +112,9 @@ func post(req *http.Request, conn net.Conn) {
 	filePath := "." + req.URL.Path
 
 	ext := strings.ToLower(filepath.Ext(filePath))
+
 	contentType := get_content_type(ext)
-	if contentType == "" {
+	if contentType == "wrong type" {
 		send_error(conn, 400, "Bad Request")
 		return
 	}
@@ -116,18 +122,18 @@ func post(req *http.Request, conn net.Conn) {
 	// Read body and store file
 	body, err := io.ReadAll(req.Body)
 	if err != nil {
-		send_error(conn, 400, "Bad Request")
-		return
+		log.Fatal(err)
 	}
+
 	os.WriteFile(filePath, body, 0666)
 
 	resp := &http.Response{
 		StatusCode: 200,
 		Proto:      "HTTP/1.1",
-		//ProtoMajor: 1,
-		//ProtoMinor: 1,
-		Header: make(http.Header),
-		Body:   io.NopCloser(strings.NewReader("File stored successfully")),
+		ProtoMajor: 1,
+		ProtoMinor: 1,
+		Header:     make(http.Header),
+		Body:       io.NopCloser(strings.NewReader("File stored successfully")),
 	}
 	resp.Header.Set("Content-Type", "text/plain")
 	resp.Write(conn)
@@ -150,17 +156,17 @@ func get_content_type(c string) string {
 	case ".css":
 		return "text/css"
 	default:
-		return ""
+		return "wrong type"
 	}
 }
 func send_error(conn net.Conn, code int, message string) {
 	resp := &http.Response{
 		StatusCode: code,
 		Proto:      "HTTP/1.1",
-		//ProtoMajor: 1,
-		//ProtoMinor: 1,
-		Header: make(http.Header),
-		Body:   io.NopCloser(strings.NewReader(message + "\n")),
+		ProtoMajor: 1,
+		ProtoMinor: 1,
+		Header:     make(http.Header),
+		Body:       io.NopCloser(strings.NewReader(message + "\n")),
 	}
 	resp.Header.Set("Content-Type", "text/plain")
 	err := resp.Write(conn)
