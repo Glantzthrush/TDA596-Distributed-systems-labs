@@ -12,6 +12,8 @@ import (
 	"strings"
 )
 
+//TODO keepAlive
+
 func main() {
 	var proxyPort, port string
 
@@ -44,7 +46,7 @@ func http_server(port string) {
 			handle_connection(conn)
 		}(conn)
 	}
-	//TODO wait for a goroutine to finish add channel
+
 }
 
 func handle_connection(conn net.Conn) {
