@@ -63,7 +63,7 @@ func handle_connection(conn net.Conn) {
 	case "POST":
 		post(req, conn)
 	default:
-		//error(501)
+		send_error(conn, 501, "not Implemented")
 	}
 }
 
@@ -138,6 +138,7 @@ func post(req *http.Request, conn net.Conn) {
 		Body:       io.NopCloser(strings.NewReader("File stored successfully")),
 	}
 	resp.Header.Set("Content-Type", "text/plain")
+	resp.Header.Set("Content-Length", fmt.Sprint(len(body)))
 	resp.Write(conn)
 }
 

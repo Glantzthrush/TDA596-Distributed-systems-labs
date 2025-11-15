@@ -2,11 +2,12 @@ package main
 
 import (
 	"bufio"
-	"bytes"
+	"fmt"
 	"io"
 	"log"
 	"net"
 	"net/http"
+	"strings"
 )
 
 func initiate(proxyPort string) {
@@ -39,24 +40,28 @@ func proxy_handler(conn net.Conn, client *http.Client) {
 	}
 
 	send_response(resp, conn)
-	//error(501)
+
 }
 func send_request(req *http.Request, client *http.Client) (*http.Response, error) {
 	clientReq := req.Clone(req.Context())
 	clientReq.RequestURI = ""
-	if req.Method == "POST" && req.Body != nil {
-		body, err := io.ReadAll(req.Body)
-		if err != nil {
-
-		}
-		err = req.Body.Close()
-		if err != nil {
-			return nil, err
-		}
-		clientReq.Body = io.NopCloser(bytes.NewReader(body))
+	switch req.Method {
+	case "GET":
+		fmt.Println(clientReq.URL.String())
+		return client.Get(clientReq.URL.String())
+	default:
+		return &http.Response{
+			StatusCode: 501,
+			Proto:      "HTTP/1.1",
+			ProtoMajor: 1,
+			ProtoMinor: 1,
+			Header: http.Header{
+				"Content-Type": []string{"text/plain"},
+			},
+			Body: io.NopCloser(strings.NewReader("Not Implemented\n")),
+		}, nil
 	}
 
-	return client.Do(clientReq)
 }
 
 func send_response(resp *http.Response, conn net.Conn) {
