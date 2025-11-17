@@ -16,6 +16,9 @@ import (
 func main() {
 	var proxyPort, port string
 
+	fmt.Print("http_server port:")
+	fmt.Scan(&port)
+
 	fmt.Print("proxy_server port:")
 	fmt.Scan(&proxyPort)
 
