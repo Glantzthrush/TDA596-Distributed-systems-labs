@@ -3,7 +3,6 @@
 3: check if error handling is implemented
 4: do we want keep-alive for proxy
 5:look over error types
-6:limit goroutines proxy
 
 
 
@@ -41,7 +40,7 @@ curl -v http://localhost:7070/test.txt <- 200 OK, correct content type, correct 
 
 
 test POST create/overwrite
-curl.exe -v POST --data-binary "This is a file stored via POST\n" http://localhost:7070/newfile.txt
+curl.exe -v POST --data-binary "This is a file stored via POST" http://localhost:7070/newfile.txt
 try GET to make sure POST worked
 curl -v http://localhost:7070/newfile.txt
 
