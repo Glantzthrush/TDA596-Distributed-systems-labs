@@ -11,7 +11,7 @@ import (
 	"time"
 )
 
-// ✅ Test for get()
+// Test for get()
 func Test_get(t *testing.T) {
 	type args struct {
 		req  *http.Request
@@ -56,7 +56,7 @@ func Test_get(t *testing.T) {
 	}
 }
 
-// ✅ Test for get_content_type()
+// Test for get_content_type()
 func Test_get_content_type(t *testing.T) {
 	type args struct {
 		c string
@@ -79,7 +79,7 @@ func Test_get_content_type(t *testing.T) {
 	}
 }
 
-// ✅ Test for handle_connection()
+// Test for handle_connection()
 func Test_handle_connection(t *testing.T) {
 	type args struct {
 		conn net.Conn
@@ -121,7 +121,7 @@ func Test_handle_connection(t *testing.T) {
 	}
 }
 
-// ✅ Test for http_server()
+// Test for http_server()
 func Test_http_server(t *testing.T) {
 	type args struct {
 		port string
@@ -154,7 +154,7 @@ func Test_http_server(t *testing.T) {
 	}
 }
 
-// ✅ Test for post()
+// Test for post()
 func Test_post(t *testing.T) {
 	type args struct {
 		req  *http.Request
@@ -197,7 +197,7 @@ func Test_post(t *testing.T) {
 	}
 }
 
-// ✅ Test for send_error()
+// Test for send_error()
 func Test_send_error(t *testing.T) {
 	type args struct {
 		conn    net.Conn
